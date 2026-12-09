@@ -22,7 +22,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-15% 0;z-index:-1;background:var(--black) url(media/paperbackground.jpg) center/cover no-repeat;transform:translate3d(0,var(--paper-y,0px),0);will-change:transform}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--black) url(media/paperbackground.jpg) center/cover no-repeat}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,select{font:inherit;color:inherit;cursor:pointer}
@@ -65,7 +65,7 @@ main{padding-top:var(--header-h)}
 
 /* 4. HERO */
 .hero{min-height:80vh;display:flex;align-items:center;text-align:center;padding:0}
-.hero .media{position:absolute;inset:-35% 0;z-index:0}
+.hero .media{position:absolute;inset:0;z-index:0}
 .hero-inner{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:60px 20px;text-shadow:0 2px 12px rgba(10,18,21,.9)}
 .hero-inner .tag{font-family:var(--font-head);font-size:.95rem}
 .hero-logo{width:min(460px,80%);height:auto;margin:14px auto}
@@ -152,7 +152,7 @@ main{padding-top:var(--header-h)}
 .dark-row .live-date{color:var(--red-light)}
 .dark-row .live-event small{opacity:.85}
 
-/* Lyse grå bjælker med røde lodrette streger til live.html */
+/* Bjælker med røde lodrette streger til live.html */
 .light-row{background:var(--black);color:var(--white);gap:0}
 .light-row .live-date{color:var(--red-light);padding-right:16px;border-right:2px solid var(--red-light)}
 .light-row .live-event{padding:0 20px}
@@ -200,11 +200,8 @@ body.cart-open .overlay{opacity:1;pointer-events:auto}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);padding:12px 20px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.show{opacity:1}
 
-/* 11. PARALLAX SYMBOLER */
-[data-speed]{will-change:transform}
-.bg-sym{position:absolute;top:8%;font-family:var(--font-head);font-size:clamp(10rem,28vw,26rem);line-height:1;color:rgba(203,53,52,.16);pointer-events:none;user-select:none;z-index:0;will-change:transform}
-.bg-sym.left{left:-3%}
-.bg-sym.right{right:-3%}
+/* SKJUL BAGGRUNDSSYMBOLER */
+.bg-sym,.glow{display:none}
 
 /* STOR JOIN THE CLUB SEKTION */
 .join-section{padding:56px 0}
@@ -216,7 +213,7 @@ body.cart-open .overlay{opacity:1;pointer-events:auto}
 .sigils img{height:56px;width:auto}
 .step-icon{height:44px;width:auto;margin:0 auto 8px}
 
-/* 12. RESPONSIVT */
+/* 11. RESPONSIVT */
 @media (max-width:950px){
     .product-slider .product{flex:0 0 calc((100% - 24px) / 2)}
 }

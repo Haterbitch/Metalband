@@ -11,33 +11,7 @@ burger?.addEventListener('click', () => {
 });
 mainNav?.addEventListener('click', e => { if (e.target.tagName === 'A') mainNav.classList.remove('open'); });
 
-/* 2. PARALLAX */
-const PARALLAX_STYRKE = 3;
-const RESPEKTER_REDUCERET_BEVÆGELSE = true;
-const pItems = [...document.querySelectorAll('[data-speed]')];
-const reduceMotion = RESPEKTER_REDUCERET_BEVÆGELSE && matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ticking = false;
-
-function parallax() {
-    ticking = false;
-    if (reduceMotion) return;
-    const prog = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    document.documentElement.style.setProperty('--paper-y', ((0.5 - prog) * 0.26 * innerHeight).toFixed(1) + 'px');
-    const factor = (innerWidth < 768 ? 0.4 : 1) * PARALLAX_STYRKE;
-    pItems.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < -400 || r.top > innerHeight + 400) return;
-        const offset = Math.max(-innerHeight, Math.min(innerHeight, r.top + r.height / 2 - innerHeight / 2));
-        el.style.transform = `translate3d(0,${(-offset * el.dataset.speed * factor).toFixed(1)}px,0)`;
-    });
-}
-function requestParallax() { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }
-addEventListener('scroll', requestParallax, { passive: true });
-addEventListener('resize', requestParallax);
-addEventListener('load', parallax);
-parallax();
-
-/* 3. INDKØBSKURV */
+/* 2. INDKØBSKURV */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('katlaCart')) || []; } catch (e) {}
 const kr = n => n.toLocaleString('da-DK') + ' kr';
@@ -89,7 +63,7 @@ function toast(msg) {
 }
 const toggleCart = open => document.body.classList.toggle('cart-open', open);
 
-/* 4. KLIK-HÅNDTERING */
+/* 3. KLIK-HÅNDTERING */
 document.addEventListener('click', e => {
     const t = e.target;
 
@@ -114,7 +88,7 @@ document.addEventListener('click', e => {
         toast(name + ' lagt i kurven');
     }
 
-    /* 5. SHOP-FILTER */
+    /* 4. SHOP-FILTER */
     if (t.closest('.filters button')) {
         const cat = t.dataset.filter;
         document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('active', b === t));
@@ -125,7 +99,7 @@ document.addEventListener('click', e => {
     if (t.closest('.checkout')) alert('Her kobler du din betaling på (fx MobilePay/Stripe).');
 });
 
-/* 6. TOUR T-SHIRT */
+/* 5. TOUR T-SHIRT */
 document.querySelectorAll('.tour-form').forEach(form => {
     form.addEventListener('submit', e => {
         e.preventDefault();
@@ -137,7 +111,7 @@ document.querySelectorAll('.tour-form').forEach(form => {
     });
 });
 
-/* 7. BLACK MARKET HORISONTAL SLIDER (Desktop knapper) */
+/* 6. BLACK MARKET HORISONTAL SLIDER (Desktop knapper) */
 const marketSlider = document.getElementById('marketSlider');
 const prevBtn = document.querySelector('.slider-btn.prev');
 const nextBtn = document.querySelector('.slider-btn.next');
@@ -154,7 +128,7 @@ if (marketSlider && prevBtn && nextBtn) {
     });
 }
 
-/* 8. LIVE ÅRSTALSFANER (Accordions) */
+/* 7. LIVE ÅRSTALSFANER (Accordions) */
 document.querySelectorAll('.year-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
         const accordion = btn.parentElement;
