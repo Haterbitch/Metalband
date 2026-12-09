@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katla – Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+
+<!-- ========== TOPMENU ========== -->
+<header class="site-header">
+  <!-- LOGO: læg dit logo i media/logo.png og erstat teksten med <img src="media/logo.png" alt="Katla"> -->
+  <a href="index.html" class="logo" aria-label="Katla – forside"><img src="media/r%C3%B8d800pxlogo.png" alt="Katla"></a>
+  <div class="header-right">
+    <nav class="nav" id="nav" aria-label="Hovedmenu">
+      <a href="bandet.html">BANDET</a>
+      <a href="shop.html">SHOP</a>
+      <a href="index.html#live">LIVE</a>
+    </nav>
+    <button class="cart-btn" aria-label="Åbn kurv">Kurv <span class="cart-count">0</span></button>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+
+  <!-- ========== INTRO ========== -->
+  <section style="padding-bottom:20px">
+    <div class="glow left" data-speed="0.07"></div>
+    <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
+    <div class="bg-sym right" data-speed="0.1" aria-hidden="true">666</div>
+    <div class="wrap shop-intro">
+      <div class="panel" data-speed="0.03">
+        <h1>Velkommen til vores helt eget BLACK MARKET</h1>
+        <p>Som band vil vi lave det fedeste merch til DIG, og vi prøver at ramme alle priskategorier, så alle kan få et stykke af KATLA med hjem. Vi står selv og pakker alle ordrer, så der kommer både sved og kærlighed med i kassen til DIG. Hver en krone går 100 procent direkte ind i det sorte hul, der er Katla, til guitarstrenge, ny musik, bajere og endnu mere fedt merch.</p><br>
+        <p>Selvfølgelig er merchboden også åben til alle koncerter, hvis du hellere vil komme forbi og få en svedig krammer med dit køb.</p>
+      </div>
+      <!-- INTRO-BILLEDE: media/shop-intro.jpg -->
+      <div class="media" data-speed="-0.04"><img src="media/shop-intro.jpg" alt="" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUKTER ========== -->
+  <section class="red-section" style="padding-top:20px">
+    <div class="glow right" data-speed="0.06"></div>
+    <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
+    <div class="bg-sym left" data-speed="0.1" aria-hidden="true">666</div>
+    <div class="wrap">
+      <div class="filters">
+        <button class="active" data-filter="alle">Alle</button><button data-filter="toej">Tøj</button><button data-filter="musik">Musik</button><button data-filter="vesten">Alt til vesten</button><button data-filter="andet">Andet</button>
+      </div>
+      <!-- PRODUKTER: kopier en <article> for at tilføje et produkt. data-cat styrer filteret (toej/musik/vesten/andet). -->
+      <div class="product-grid" data-speed="0.03">
+        <article class="product" data-id="hoodie" data-name="Katla Hoodie" data-price="450" data-cat="toej">
+          <!-- PRODUKTBILLEDE: media/hoodie.jpg -->
+          <div class="media"><img src="media/hoodie.jpg" alt="Katla Hoodie" onerror="this.remove()"></div>
+          <h3>Katla Hoodie</h3><p class="price">450 Kr</p><div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="tshirt" data-name="Katla T-shirt" data-price="200" data-cat="toej">
+          <!-- PRODUKTBILLEDE: media/tshirt.jpg -->
+          <div class="media"><img src="media/tshirt.jpg" alt="Katla T-shirt" onerror="this.remove()"></div>
+          <h3>Katla T-shirt</h3><p class="price">200 Kr</p><div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="lilith" data-name="Katla Lilith T-shirt" data-price="200" data-cat="toej">
+          <!-- PRODUKTBILLEDE: media/lilith.jpg -->
+          <div class="media"><img src="media/lilith.jpg" alt="Katla Lilith T-shirt" onerror="this.remove()"></div>
+          <h3>Katla Lilith T-shirt</h3><p class="price">200 Kr</p><div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="boerne" data-name="Katla Børne T-shirt" data-price="450" data-cat="toej">
+          <!-- PRODUKTBILLEDE: media/boerne.jpg -->
+          <div class="media"><img src="media/boerne.jpg" alt="Katla Børne T-shirt" onerror="this.remove()"></div>
+          <h3>Katla Børne T-shirt</h3><p class="price">450 Kr</p><div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="patch-hvid" data-name="Katla Patch Hvid" data-price="80" data-cat="vesten">
+          <!-- PRODUKTBILLEDE: media/patch-hvid.jpg -->
+          <div class="media"><img src="media/patch-hvid.jpg" alt="Katla Patch Hvid" onerror="this.remove()"></div>
+          <h3>Katla Patch Hvid</h3><p class="price">80 Kr</p>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="patch-sort" data-name="Katla Patch Sort" data-price="80" data-cat="vesten">
+          <!-- PRODUKTBILLEDE: media/patch-sort.jpg -->
+          <div class="media"><img src="media/patch-sort.jpg" alt="Katla Patch Sort" onerror="this.remove()"></div>
+          <h3>Katla Patch Sort</h3><p class="price">80 Kr</p>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="vinyl" data-name="Katla Vinyl" data-price="300" data-cat="musik">
+          <!-- PRODUKTBILLEDE: media/vinyl.jpg -->
+          <div class="media"><img src="media/vinyl.jpg" alt="Katla Vinyl" onerror="this.remove()"></div>
+          <h3>Katla Vinyl</h3><p class="price">300 Kr</p>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+        <article class="product" data-id="cd" data-name="Katla CD" data-price="450" data-cat="musik">
+          <!-- PRODUKTBILLEDE: media/cd.jpg -->
+          <div class="media"><img src="media/cd.jpg" alt="Katla CD" onerror="this.remove()"></div>
+          <h3>Katla CD</h3><p class="price">450 Kr</p>
+          <button class="btn add-to-cart">Læg i Kurv</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIMITED EDITION TOUR T-SHIRT ========== -->
+  <section id="tour" style="padding:48px 0">
+    <div class="glow right" data-speed="0.06"></div>
+    <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
+    <div class="bg-sym left" data-speed="0.1" aria-hidden="true">666</div>
+    <div class="wrap">
+      <div class="tour" data-speed="0.03">
+        <h2>LIMITED EDITION TOUR T-SHIRT:<br>KUN PÅ BESTILLING</h2>
+        <p class="sub">Forudbestil din limited edition tour t-shirt nu og hent den ved koncerten.</p>
+        <div class="tour-grid">
+          <div>
+            <div class="tour-imgs">
+              <!-- TOUR-SHIRT BILLEDER: media/tour-shirt-1.jpg og tour-shirt-2.jpg -->
+              <div class="media"><img src="media/tour-shirt-1.jpg" alt="" onerror="this.remove()"></div>
+              <div class="media"><img src="media/tour-shirt-2.jpg" alt="" onerror="this.remove()"></div>
+            </div>
+            <p>Vi er et lille band uden et kæmpe lager i ryggen, og vi gider ikke brænde inde med kassevis af trøjer. Derfor prøver vi noget helt nyt:<br>Vi trykker kun præcis de tour t-shirts, der bliver bestilt her på siden.</p><br>
+            <p>Bestil din trøje her, og så rækker vi den direkte over disken i merchboden før eller efter den koncert, DU skal til. Alt vores andet merch kan stadig købes som normalt til alle koncerter, men denne her får du kun fingrene i på bestilling.</p>
+          </div>
+          <form class="tour-form">
+            <label for="ts-size">1: Vælg din størrelse</label>
+            <select id="ts-size" class="tour-size"><option value="">Vælg din størrelse…</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>2XL</option><option>3XL</option></select>
+            <label for="ts-concert">2: Hvor skal den hentes?</label>
+            <select id="ts-concert" class="tour-concert"><option value="">Vælg koncert…</option><option>Copenhell 2026</option><option>Ribe Metal Fest</option><option>Copenhagen Metal Fest</option><option>Odense Metal Fest</option></select>
+            <button type="submit" class="btn">Bestil din T-Shirt HER – 250 kr</button>
+          </form>
+        </div>
+        <div class="steps">
+          <div><img class="step-icon" src="media/pay.svg" alt="">
+            <h4>1: Du bestiller og betaler nu</h4>Nemt og sikkert med MobilePay eller kort, så støtten går direkte i bandkassen.</div>
+          <div><img class="step-icon" src="media/t%20shirt.svg" alt="">
+            <h4>2: Vi trykker kun til jer</h4>Når fristen lukker, trykker vi præcis det bestilte antal, helt uden restlager.</div>
+          <div><img class="step-icon" src="media/pakke.svg" alt="">
+            <h4>3: Vi pakker i øveren</h4>Vi lægger selv din ordre klar med sved, kærlighed og dit navn på.</div>
+          <div><img class="step-icon" src="media/speeker.svg" alt="">
+            <h4>4: Du henter i merch</h4>Kig forbi merchboden til koncerten og få trøjen i hånden samt en svedig krammer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== BANNER + FOOTER ========== -->
+<section class="banner" style="padding:40px 10px">
+  <h2>KÆRLIGHED &amp; SATAN!</h2>
+  <!-- LINK: indsæt din egen URL i href -->
+  <a class="btn" href="https://forladfolkekirken.dk/" target="_blank" rel="noopener">Udmeldelse af folkekirken her</a>
+</section>
+<footer class="site-footer">
+  <a href="index.html" class="logo" aria-label="Katla – forside"><img src="media/r%C3%B8d800pxlogo.png" alt="Katla"></a>
+  <div class="join">
+    <span>JOIN THE CLUB</span>
+    <!-- SOCIALE LINKS: erstat href="#" med dine egne URL'er -->
+    <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M3 3h18v18h-7v-7h2.5l.5-3h-3V9.5c0-1 .4-1.5 1.5-1.5H17V5.2C16.5 5.1 15.7 5 14.8 5 12.7 5 11 6.3 11 8.8V11H8.5v3H11v7H3z"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm5 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path class="cut" d="M6.2 9.2c3.8-1.1 8-.7 11.6 1.3M7 12.6c3.200-.9 6.300-.6 9.200 1M7.800 15.700c2.500-.6 4.800-.4 7 .8"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Apple Music"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5"/><path class="fill-bg" d="M16 6v9.200a2.300 2.300 0 1 1-1.500-2.100V8.600l-5 1.100v7a2.300 2.300 0 1 1-1.500-2.100V8.400z"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5"/><path class="fill-bg" d="M10 8.800v6.400l5.500-3.200z"/></svg></a>
+  </div>
+  <nav class="nav" aria-label="Footermenu">
+    <a href="bandet.html">BANDET</a><a href="shop.html">SHOP</a><a href="index.html#live">LIVE</a>
+  </nav>
+</footer>
+
+<!-- ========== SLIDE-OUT KURV ========== -->
+<div class="overlay"></div>
+<aside class="cart" aria-label="Indkøbskurv">
+  <div class="cart-head"><h2 style="font-size:1.5rem">Kurv</h2><button class="cart-close" aria-label="Luk kurv">&times;</button></div>
+  <ul class="cart-items"></ul>
+  <div class="cart-total"><span>I alt</span><strong class="cart-total-value">0 kr</strong></div>
+  <button class="btn checkout">Gå til betaling</button>
+</aside>
+<div class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>

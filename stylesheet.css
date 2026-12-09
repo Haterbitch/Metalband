@@ -1,0 +1,263 @@
+/* =====================================================
+   KATLA – stylesheet.css
+   ===================================================== */
+
+/* 1. VARIABLER */
+:root{
+    --white:#F4F8F9;
+    --black:#0A1215;
+    --red:#800000;
+    --red-light:#CB3534;
+    --bar-grey:#CCCCCC;
+    --bg:var(--black);
+    --panel:var(--black);
+    --text:var(--white);
+    --font-head:'Cinzel Decorative','Cinzel',Georgia,serif;
+    --font-sub:'Crimson Text',Georgia,serif;
+    --font-body:'Crimson Text',sans-serif;
+    --header-h:64px;
+}
+
+/* 2. BASE */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-15% 0;z-index:-1;background:var(--black) url(media/paperbackground.jpg) center/cover no-repeat;transform:translate3d(0,var(--paper-y,0px),0);will-change:transform}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}
+.wrap{width:min(1200px,92%);margin:0 auto}
+section{position:relative;overflow:hidden;padding:64px 0}
+.no-top-pad{padding-top:0}
+.shop-intro-section{padding-bottom:20px}
+.tour-section{padding:48px 0}
+.red-text{color:var(--red-light)}
+.panel{background:var(--panel);padding:28px;position:relative;z-index:1}
+.btn{display:inline-block;background:var(--red);color:var(--white);border:0;padding:12px 22px;min-height:44px;font-family:var(--font-sub);font-size:1.1rem;font-weight:700;letter-spacing:.04em;box-shadow:3px 3px 0 var(--black);transition:background .2s}
+.btn:hover{background:var(--red-light)}
+:focus-visible{outline:2px solid var(--red-light);outline-offset:2px}
+.section-intro{margin:12px 0 28px}
+
+/* "666" skillelinje mellem sektioner */
+.divider{display:flex;align-items:center;gap:16px;color:var(--red-light);font-family:var(--font-head);margin:32px auto;width:min(1200px,92%)}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--red-light),transparent)}
+
+/* Placeholder til billeder og video */
+.media{position:relative;overflow:hidden;background:var(--black)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 3. HEADER */
+.site-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;background:rgba(10,18,21,.95);display:flex;align-items:center;justify-content:space-between;padding:0 4%}
+.logo{font-family:var(--font-head);color:var(--red-light);font-size:1.6rem;letter-spacing:.08em;display:flex;align-items:center}
+.logo img{height:44px;width:auto}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-family:var(--font-head);font-size:1.15rem;padding:8px 4px}
+.nav a:hover{color:var(--red-light)}
+.header-right{display:flex;align-items:center;gap:12px}
+.cart-btn{background:var(--red);border:0;padding:8px 14px;min-height:44px;font-family:var(--font-sub);font-weight:700;box-shadow:2px 2px 0 var(--black)}
+.cart-btn .cart-count{background:var(--black);border-radius:12px;padding:1px 8px;margin-left:6px;font-family:var(--font-body)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.burger span{width:26px;height:3px;background:var(--text)}
+main{padding-top:var(--header-h)}
+
+/* 4. HERO */
+.hero{min-height:80vh;display:flex;align-items:center;text-align:center;padding:0}
+.hero .media{position:absolute;inset:-35% 0;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:60px 20px;text-shadow:0 2px 12px rgba(10,18,21,.9)}
+.hero-inner .tag{font-family:var(--font-head);font-size:.95rem}
+.hero-logo{width:min(460px,80%);height:auto;margin:14px auto}
+.page-title{margin-bottom:24px}
+
+/* 5. MEDLEMMER + BUD */
+.band-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
+.bud-title,.about-title{font-size:1.7rem;margin-bottom:16px}
+.bud h3{color:var(--red-light);font-size:1.1rem;margin-top:14px}
+.bud p{font-size:.95rem;opacity:.9}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member .media{aspect-ratio:3/4}
+.member-info{background:linear-gradient(180deg,transparent,var(--red));padding:12px}
+.member-info h3{font-size:1.2rem}
+.member-row{display:grid;grid-template-columns:300px 1fr;background:var(--panel);margin-bottom:8px;position:relative;z-index:1}
+.member-row .media{min-height:240px}
+.member-row .txt{padding:28px}
+.member-row h2{font-size:1.6rem}
+.member-row h3{font-size:1rem;margin:12px 0}
+.member-row p{font-size:.95rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center}
+.about-text p{margin-bottom:16px}
+.about .bud{text-align:left}
+.stamp{position:absolute;top:-30px;right:-14px;width:160px;height:auto;transform:rotate(25deg);z-index:2}
+
+/* 6. BLACK MARKET SLIDER & SHOP GRID */
+.slider-wrapper{position:relative;display:flex;align-items:center}
+.product-slider{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;width:100%;scrollbar-width:none}
+.product-slider::-webkit-scrollbar{display:none}
+.product-slider .product{flex:0 0 calc((100% - 72px) / 4);scroll-snap-align:start}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:var(--red);color:var(--white);border:0;width:44px;height:44px;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--black);transition:background .2s}
+.slider-btn:hover{background:var(--red-light)}
+.slider-btn.prev{left:-22px}
+.slider-btn.next{right:-22px}
+
+.shop-intro{display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:center}
+.shop-intro .media{aspect-ratio:3/4}
+.shop-intro h1{margin-bottom:16px;text-align:center}
+.shop-intro p{margin-bottom:16px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:36px 0}
+.filters button{background:var(--panel);border:0;padding:10px 24px;min-height:44px;box-shadow:3px 3px 0 var(--black)}
+.filters button.active{background:var(--red)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
+.product{background:var(--panel);padding:12px;display:flex;flex-direction:column;position:relative;z-index:1}
+.product .media{aspect-ratio:3/4}
+.product h3{font-family:var(--font-sub);font-size:1.1rem;margin:10px 0 2px;font-weight:700}
+.price{color:var(--red-light);font-weight:700}
+.product-desc{font-size:.85rem;opacity:.75;margin-top:2px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.size-btn{background:transparent;border:1px solid var(--red-light);color:var(--text);min-width:38px;min-height:38px;font-size:.8rem}
+.size-btn.selected{background:var(--red)}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;justify-content:flex-end}
+.qty-btn{width:38px;height:38px;background:var(--red);border:0;font-size:1.2rem}
+.qty{min-width:24px;text-align:center}
+.product .btn{margin-top:auto}
+.hidden{display:none!important}
+
+/* 7. TOUR T-SHIRT */
+.tour{background:var(--panel);border:1px solid var(--red);border-radius:36px;padding:36px;position:relative;z-index:1}
+.tour h2{text-align:center}
+.tour .sub{text-align:center;margin:8px 0 28px}
+.tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.tour-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tour-imgs .media{aspect-ratio:3/4}
+.tour-text{margin-bottom:16px}
+.tour-form label{display:block;font-family:var(--font-head);margin:14px 0 6px}
+.tour-form select{width:100%;background:var(--white);color:var(--black);border:0;padding:10px;min-height:44px}
+.tour-form .btn{margin-top:24px;width:100%;padding:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;padding:20px;border:1px solid var(--red);border-radius:20px;text-align:center;font-size:.85rem}
+.steps h4{color:var(--red-light);font-size:.9rem}
+
+/* 8. LIVE (Forside og Live.html) */
+.live-list{list-style:none;display:grid;gap:14px;margin:24px 0}
+.live-row{display:grid;grid-template-columns:95px 1.6fr 1.1fr 160px;align-items:center;padding:16px 20px}
+.live-date{font-family:var(--font-head);font-weight:700;font-size:1.35rem;line-height:1.05;display:flex;flex-direction:column}
+.live-event strong{font-family:var(--font-head);font-size:1.1rem;display:block;margin-bottom:4px}
+.live-event small{display:block;font-size:.88rem;line-height:1.35}
+.live-venue{font-family:var(--font-head);font-size:.95rem;text-align:center;padding:0 16px}
+.live-row .btn{white-space:nowrap;text-align:center;width:100%}
+.center{text-align:center;margin-top:24px}
+
+/* Mørke bjælker til forsiden */
+.dark-row{background:var(--black);color:var(--white);gap:16px}
+.dark-row .live-date{color:var(--red-light)}
+.dark-row .live-event small{opacity:.85}
+
+/* Lyse grå bjælker med røde lodrette streger til live.html */
+.light-row{background:var(--black);color:var(--white);gap:0}
+.light-row .live-date{color:var(--red-light);padding-right:16px;border-right:2px solid var(--red-light)}
+.light-row .live-event{padding:0 20px}
+.light-row .live-event small{color:var(--white);opacity:.9}
+.light-row .live-venue{color:var(--white);border-left:2px solid var(--red-light);border-right:2px solid var(--red-light);height:100%;display:flex;align-items:center;justify-content:center}
+.light-row .btn{margin-left:20px;width:auto}
+
+/* Klikbare årstalsfaner (Accordions) på live.html */
+.year-accordion{margin-top:28px;position:relative;z-index:1}
+.year-toggle{width:100%;background:transparent;border:0;border-bottom:2px solid var(--red-light);padding:12px 4px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--red-light);text-align:left}
+.accordion-icon{font-size:1.4rem;transition:transform .3s ease}
+.year-accordion.open .accordion-icon{transform:rotate(180deg)}
+.year-content{display:none;padding-top:12px}
+.year-accordion.open .year-content{display:block}
+.empty-year-box{background:var(--black);border:1px solid var(--red);padding:48px 24px;text-align:center;margin:20px 0}
+.empty-year-box h3{font-family:var(--font-sub);font-size:1.5rem;margin-bottom:12px}
+.empty-year-box p{max-width:520px;margin:0 auto;opacity:.9}
+
+/* 9. FOOTER */
+.banner{background:var(--red);text-align:center;padding:40px 10px;position:relative;overflow:hidden}
+.banner .media{position:absolute;inset:0;opacity:.45;background:none}
+.banner h2{position:relative;font-size:clamp(2.2rem,9vw,6rem);color:var(--black)}
+.banner .btn{position:relative;margin-top:12px;background:var(--black)}
+.site-footer{background:rgba(10,18,21,.95);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:14px 4%}
+.join{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-size:1.3rem;flex-wrap:wrap;justify-content:center}
+.join svg{width:36px;height:36px;fill:var(--red-light)}
+.join a{display:inline-flex;padding:4px}
+.join a:hover svg{fill:var(--white)}
+.join svg .cut,.social svg .cut{fill:none;stroke:var(--black);stroke-width:1.8;stroke-linecap:round}
+.join svg .fill-bg,.social svg .fill-bg{fill:var(--black)}
+.site-footer .nav{gap:24px}
+
+/* 10. SLIDE-OUT KURV */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:2px solid var(--red);transform:translateX(100%);transition:transform .3s;z-index:201;display:flex;flex-direction:column;padding:20px}
+body.cart-open .cart{transform:none}
+body.cart-open .overlay{opacity:1;pointer-events:auto}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cart-head h2{font-size:1.5rem}
+.cart-close{background:none;border:0;font-size:2rem;width:44px;height:44px}
+.cart-items{flex:1;overflow-y:auto;list-style:none}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid rgba(244,248,249,.15)}
+.cart-item small{opacity:.7}
+.cart-total{display:flex;justify-content:space-between;font-size:1.3rem;padding:16px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);padding:12px 20px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+
+/* 11. PARALLAX SYMBOLER */
+[data-speed]{will-change:transform}
+.bg-sym{position:absolute;top:8%;font-family:var(--font-head);font-size:clamp(10rem,28vw,26rem);line-height:1;color:rgba(203,53,52,.16);pointer-events:none;user-select:none;z-index:0;will-change:transform}
+.bg-sym.left{left:-3%}
+.bg-sym.right{right:-3%}
+
+/* STOR JOIN THE CLUB SEKTION */
+.join-section{padding:56px 0}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-top:24px}
+.social a{display:inline-flex;padding:8px;min-width:44px;min-height:44px}
+.social svg{width:84px;height:84px;fill:var(--red-light);transition:fill .2s}
+.social a:hover svg{fill:var(--white)}
+.sigils{display:flex;justify-content:center;gap:28px;margin-top:28px}
+.sigils img{height:56px;width:auto}
+.step-icon{height:44px;width:auto;margin:0 auto 8px}
+
+/* 12. RESPONSIVT */
+@media (max-width:950px){
+    .product-slider .product{flex:0 0 calc((100% - 24px) / 2)}
+}
+
+@media (max-width:900px){
+    .band-grid,.about,.tour-grid,.shop-intro{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .live-row{grid-template-columns:80px 1fr;gap:12px}
+    .light-row .live-event{padding:0 0 0 12px}
+    .light-row .live-venue{grid-column:1/-1;border-left:0;border-right:0;border-top:1px solid var(--red-light);padding:8px 0 0;justify-content:flex-start}
+    .light-row .btn{grid-column:1/-1;margin-left:0;width:100%}
+    .dark-row .live-venue{grid-column:1/-1;text-align:left;padding:0}
+    .dark-row .btn{grid-column:1/-1}
+}
+
+@media (max-width:768px){
+    .burger{display:flex}
+    .site-header .nav{position:fixed;top:var(--header-h);left:0;right:0;flex-direction:column;background:rgba(10,18,21,.98);padding:16px 0;gap:4px;transform:translateY(-130%);transition:transform .3s;z-index:-1}
+    .site-header .nav.open{transform:none}
+    .site-header .nav a{padding:14px;font-size:1.3rem}
+    .members{grid-template-columns:1fr}
+    .member-row{grid-template-columns:1fr}
+    .member-row .media{aspect-ratio:16/10}
+    .site-footer{flex-direction:column}
+    section{padding:44px 0}
+    .tour{padding:20px;border-radius:24px}
+
+    /* Skjul pileknapper på mobil så man swiper i stedet */
+    .slider-btn{display:none}
+    .product-slider .product{flex:0 0 78%}
+}
+
+@media (max-width:480px){
+    body{font-size:15px}
+    .steps{grid-template-columns:1fr}
+    .product-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .social svg{width:60px;height:60px}
+    .social{gap:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+}
