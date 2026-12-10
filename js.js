@@ -1,6 +1,29 @@
 /* =====================================================
    KATLA – script.js
    ===================================================== */
+/* SLIDE EFFEKT PÅ FORSIDEN */
+const slideBoxes = document.querySelectorAll('.slideBox');
+
+function checkSections() {
+    const checkHeight = (window.innerHeight / 5) * 4;
+
+    slideBoxes.forEach((box) => {
+        const sectionTop = box.parentElement.getBoundingClientRect().top;
+
+        if (sectionTop < checkHeight) {
+            box.classList.add('show');
+        } else {
+            box.classList.remove('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', checkSections);
+window.addEventListener('load', checkSections);
+checkSections();
+
+
+
 
 /* 1. BURGERMENU */
 const burger = document.querySelector('.burger');
@@ -138,3 +161,4 @@ document.querySelectorAll('.year-toggle').forEach(btn => {
 });
 
 renderCart();
+

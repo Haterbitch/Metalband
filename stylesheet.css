@@ -258,3 +258,25 @@ body.cart-open .overlay{opacity:1;pointer-events:auto}
     html{scroll-behavior:auto}
     *{transition:none!important}
 }
+
+
+/* parallax */
+/* Slide effekt på forsiden (kun desktop) */
+@media (min-width: 901px) {
+    section:has(.slideBox) {
+        overflow: visible;
+    }
+
+    .slideBox {
+        transform: translateX(100vw);
+        transition: transform 0.6s ease;
+    }
+
+    .slideBox.slideLeft {
+        transform: translateX(-100vw);
+    }
+
+    .slideBox.show {
+        transform: translateX(0);
+    }
+}
