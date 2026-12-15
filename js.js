@@ -1,7 +1,8 @@
 /* =====================================================
-   KATLA – script.js
+   KATLA – js.js
    ===================================================== */
-/* SLIDE EFFEKT PÅ FORSIDEN */
+
+/* 1. SLIDE EFFEKT PÅ FORSIDEN */
 const slideBoxes = document.querySelectorAll('.slideBox');
 
 function checkSections() {
@@ -22,10 +23,7 @@ window.addEventListener('scroll', checkSections);
 window.addEventListener('load', checkSections);
 checkSections();
 
-
-
-
-/* 1. BURGERMENU */
+/* 2. BURGERMENU */
 const burger = document.querySelector('.burger');
 const mainNav = document.querySelector('.site-header .nav');
 burger?.addEventListener('click', () => {
@@ -34,7 +32,7 @@ burger?.addEventListener('click', () => {
 });
 mainNav?.addEventListener('click', e => { if (e.target.tagName === 'A') mainNav.classList.remove('open'); });
 
-/* 2. INDKØBSKURV */
+/* 3. INDKØBSKURV */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('katlaCart')) || []; } catch (e) {}
 const kr = n => n.toLocaleString('da-DK') + ' kr';
@@ -86,7 +84,7 @@ function toast(msg) {
 }
 const toggleCart = open => document.body.classList.toggle('cart-open', open);
 
-/* 3. KLIK-HÅNDTERING */
+/* 4. KLIK-HÅNDTERING */
 document.addEventListener('click', e => {
     const t = e.target;
 
@@ -111,7 +109,7 @@ document.addEventListener('click', e => {
         toast(name + ' lagt i kurven');
     }
 
-    /* 4. SHOP-FILTER */
+    /* 5. SHOP-FILTER */
     if (t.closest('.filters button')) {
         const cat = t.dataset.filter;
         document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('active', b === t));
@@ -122,7 +120,7 @@ document.addEventListener('click', e => {
     if (t.closest('.checkout')) alert('Her kobler du din betaling på (fx MobilePay/Stripe).');
 });
 
-/* 5. TOUR T-SHIRT */
+/* 6. TOUR T-SHIRT */
 document.querySelectorAll('.tour-form').forEach(form => {
     form.addEventListener('submit', e => {
         e.preventDefault();
@@ -134,7 +132,7 @@ document.querySelectorAll('.tour-form').forEach(form => {
     });
 });
 
-/* 6. BLACK MARKET HORISONTAL SLIDER (Desktop knapper) */
+/* 7. BLACK MARKET HORISONTAL SLIDER (Forsiden) */
 const marketSlider = document.getElementById('marketSlider');
 const prevBtn = document.querySelector('.slider-btn.prev');
 const nextBtn = document.querySelector('.slider-btn.next');
@@ -151,7 +149,7 @@ if (marketSlider && prevBtn && nextBtn) {
     });
 }
 
-/* 7. LIVE ÅRSTALSFANER (Accordions) */
+/* 8. LIVE ÅRSTALSFANER (Accordions) */
 document.querySelectorAll('.year-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
         const accordion = btn.parentElement;
@@ -160,5 +158,144 @@ document.querySelectorAll('.year-toggle').forEach(btn => {
     });
 });
 
-renderCart();
+/* 9. PRODUKT KARRUSEL & MODAL */
+function setupCarousel(box, imageList, startIndex = 0) {
+    box.querySelectorAll('.c-arrow, .c-dots').forEach(el => el.remove());
 
+    let img = box.querySelector('img');
+    if (!img) {
+        img = document.createElement('img');
+        box.appendChild(img);
+    }
+
+    let index = startIndex;
+    img.src = encodeURI(imageList[index]);
+    box.dataset.currentIndex = index;
+
+    if (imageList.length <= 1) return;
+
+    const prevArrow = document.createElement('button');
+    prevArrow.type = 'button';
+    prevArrow.className = 'c-arrow c-prev';
+    prevArrow.setAttribute('aria-label', 'Forrige billede');
+    prevArrow.innerHTML = '&#10094;';
+
+    const nextArrow = document.createElement('button');
+    nextArrow.type = 'button';
+    nextArrow.className = 'c-arrow c-next';
+    nextArrow.setAttribute('aria-label', 'Næste billede');
+    nextArrow.innerHTML = '&#10095;';
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'c-dots';
+
+    const dots = imageList.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'c-dot' + (i === index ? ' active' : '');
+        dot.setAttribute('aria-label', `Billede ${i + 1}`);
+        dot.addEventListener('click', e => {
+            e.stopPropagation();
+            goTo(i);
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+    });
+
+    function goTo(newIndex) {
+        index = (newIndex + imageList.length) % imageList.length;
+        img.src = encodeURI(imageList[index]);
+        box.dataset.currentIndex = index;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    prevArrow.addEventListener('click', e => {
+        e.stopPropagation();
+        goTo(index - 1);
+    });
+
+    nextArrow.addEventListener('click', e => {
+        e.stopPropagation();
+        goTo(index + 1);
+    });
+
+    box.append(prevArrow, nextArrow, dotsWrap);
+}
+
+document.querySelectorAll('.product-grid .product').forEach(card => {
+    const rawImages = card.dataset.images || '';
+    const imageList = rawImages.split(',').map(s => s.trim()).filter(Boolean);
+    const box = card.querySelector('.carousel-box');
+    if (box && imageList.length) {
+        setupCarousel(box, imageList, 0);
+    }
+});
+
+const productModal = document.getElementById('productModal');
+let activeModalProduct = null;
+
+if (productModal) {
+    const modalCarousel = document.getElementById('modalCarousel');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSizes = document.getElementById('modalSizes');
+    const modalAddBtn = productModal.querySelector('.modal-add-btn');
+    const modalCloseBtn = productModal.querySelector('.modal-close');
+
+    document.querySelectorAll('.product-grid .product').forEach(card => {
+        card.addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+
+            activeModalProduct = card.dataset;
+            const rawImages = card.dataset.images || '';
+            const imageList = rawImages.split(',').map(s => s.trim()).filter(Boolean);
+            const cardBox = card.querySelector('.carousel-box');
+            const currentIndex = parseInt(cardBox?.dataset.currentIndex || '0', 10);
+
+            if (imageList.length) {
+                setupCarousel(modalCarousel, imageList, currentIndex);
+            }
+
+            modalTitle.textContent = card.dataset.name || '';
+            modalPrice.textContent = card.dataset.price + ' Kr';
+            modalDesc.textContent = card.dataset.desc || '';
+
+            const cardSizes = card.querySelector('.sizes');
+            modalSizes.innerHTML = cardSizes ? cardSizes.innerHTML : '';
+            modalSizes.style.display = cardSizes ? 'flex' : 'none';
+
+            productModal.classList.add('open');
+            productModal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    modalAddBtn.addEventListener('click', () => {
+        if (!activeModalProduct) return;
+        const hasSizes = modalSizes.querySelector('.size-btn');
+        const selectedSize = modalSizes.querySelector('.size-btn.selected')?.textContent || '';
+
+        if (hasSizes && !selectedSize) {
+            return toast('Vælg først en størrelse');
+        }
+
+        addItem(activeModalProduct.id, activeModalProduct.name, +activeModalProduct.price, selectedSize);
+        toast(activeModalProduct.name + ' lagt i kurven');
+        closeProductModal();
+    });
+
+    function closeProductModal() {
+        productModal.classList.remove('open');
+        productModal.setAttribute('aria-hidden', 'true');
+    }
+
+    modalCloseBtn.addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', e => {
+        if (e.target === productModal) closeProductModal();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && productModal.classList.contains('open')) closeProductModal();
+    });
+}
+
+renderCart();
