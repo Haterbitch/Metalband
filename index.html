@@ -55,50 +55,118 @@
                 <button class="slider-btn prev" aria-label="Forrige produkter">&#10094;</button>
 
                 <div class="product-slider" id="marketSlider">
-                    <article class="product" data-id="hoodie" data-name="Katla Hoodie" data-price="450">
-                        <div class="media"><img src="media/hoodie.jpg" alt="Katla Hoodie" onerror="this.remove()"></div>
-                        <h3>Katla Hoodie</h3>
-                        <p class="price">450 Kr</p>
-                        <p class="product-desc">Sort hoodie lavet i 2026</p>
-                        <div class="sizes"><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button></div>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
-                    </article>
-                    <article class="product" data-id="tshirt" data-name="Katla T-shirt" data-price="200">
-                        <div class="media"><img src="media/tshirt.jpg" alt="Katla T-shirt" onerror="this.remove()"></div>
+                    <!-- 1. T-SHIRT (UNISEX) -->
+                    <article class="product"
+                             data-id="tshirt"
+                             data-name="Katla T-shirt"
+                             data-price="150"
+                             data-cat="toej"
+                             data-images="billeder/tshirt1.jpg, billeder/tshirt2.jpg, billeder/tshirt3.jpg, billeder/tshirt4.jpg"
+                             data-desc="Sort unisex 100% bomulds t-shirt med Katla print på forside og bagside. Pasform der sidder godt på alle misfits.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/tshirt1.jpg" alt="Katla T-shirt">
+                        </div>
                         <h3>Katla T-shirt</h3>
-                        <p class="price">200 Kr</p>
-                        <p class="product-desc">Sort t-shirt med logo</p>
-                        <div class="sizes"><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button></div>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
+                        <p class="price">150 Kr</p>
+                        <div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
                     </article>
-                    <article class="product" data-id="patch-sort" data-name="Katla Patch Sort" data-price="80">
-                        <div class="media"><img src="media/patch-sort.jpg" alt="Katla Patch Sort" onerror="this.remove()"></div>
-                        <h3>Katla Patch Sort</h3>
-                        <p class="price">80 Kr</p>
-                        <p class="product-desc">Til vesten</p>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
+
+                    <!-- 2. LONGSLEEVE (UNISEX) -->
+                    <article class="product"
+                             data-id="longsleeve"
+                             data-name="Katla Longsleeve"
+                             data-price="250"
+                             data-cat="toej"
+                             data-images="billeder/longsleve1.jpg, billeder/longsleve2.jpg, billeder/longsleve3.jpg, billeder/longsleve4.jpg, billeder/longsleve5.jpg, billeder/longsleve6.jpg"
+                             data-desc="Kraftig sort unisex longsleeve med print på bryst, ryg og ærmer. Perfekt til kolde aftener og tung doom.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/longsleve1.jpg" alt="Katla Longsleeve">
+                        </div>
+                        <h3>Katla Longsleeve</h3>
+                        <p class="price">250 Kr</p>
+                        <div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
                     </article>
-                    <article class="product" data-id="vinyl" data-name="Katla Vinyl" data-price="300">
-                        <div class="media"><img src="media/vinyl.jpg" alt="Katla Vinyl" onerror="this.remove()"></div>
-                        <h3>Katla Vinyl</h3>
-                        <p class="price">300 Kr</p>
-                        <p class="product-desc">Limited vinyl</p>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
+
+                    <!-- 3. KASKET -->
+                    <article class="product"
+                             data-id="kasket"
+                             data-name="Katla Kasket"
+                             data-price="180"
+                             data-cat="toej"
+                             data-images="billeder/kasket1.jpg, billeder/kasket2.jpg, billeder/kasket3.jpg"
+                             data-desc="Sort snapback kasket med broderet Katla logo foran. Justerbar størrelse så den passer alle hoveder.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/kasket1.jpg" alt="Katla Kasket">
+                        </div>
+                        <h3>Katla Kasket</h3>
+                        <p class="price">180 Kr</p>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
                     </article>
-                    <article class="product" data-id="lilith" data-name="Katla Lilith T-shirt" data-price="200">
-                        <div class="media"><img src="media/lilith.jpg" alt="Katla Lilith T-shirt" onerror="this.remove()"></div>
-                        <h3>Katla Lilith T-shirt</h3>
-                        <p class="price">200 Kr</p>
-                        <p class="product-desc">Sort t-shirt med Lilith print</p>
-                        <div class="sizes"><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button></div>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
+
+                    <!-- 4. TOTEBAG -->
+                    <article class="product"
+                             data-id="totebag"
+                             data-name="Katla Totebag"
+                             data-price="90"
+                             data-cat="toej"
+                             data-images="billeder/tote1.jpg, billeder/tote2.jpg, billeder/tote3.jpg, billeder/tote4.jpg"
+                             data-desc="Slidstærkt sort stofnet med Katla tryk. Rummeligt nok til både dine nyindkøbte LP plader og kolde bajere.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/tote1.jpg" alt="Katla Totebag">
+                        </div>
+                        <h3>Katla Totebag</h3>
+                        <p class="price">90 Kr</p>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
                     </article>
-                    <article class="product" data-id="cd" data-name="Katla CD" data-price="450">
-                        <div class="media"><img src="media/cd.jpg" alt="Katla CD" onerror="this.remove()"></div>
+
+                    <!-- 5. LP / VINYL -->
+                    <article class="product"
+                             data-id="lp"
+                             data-name="Katla LP"
+                             data-price="250"
+                             data-cat="musik"
+                             data-images="billeder/lp1.jpg, billeder/lp2.jpg, billeder/lp3.jpg, billeder/lp4.jpg, billeder/lp5.jpg"
+                             data-desc="Tung vinyl med gatefold cover og gennemført artwork. Skru helt op for rørforstærkeren og nyd lyden.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/lp1.jpg" alt="Katla LP">
+                        </div>
+                        <h3>Katla LP</h3>
+                        <p class="price">250 Kr</p>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
+                    </article>
+
+                    <!-- 6. CD -->
+                    <article class="product"
+                             data-id="cd"
+                             data-name="Katla CD"
+                             data-price="100"
+                             data-cat="musik"
+                             data-images="billeder/cd1.jpg, billeder/cd2.jpg, billeder/cd3.jpg, billeder/cd4.jpg"
+                             data-desc="Albummet på CD i lækkert digipak cover med fuldt artwork. Til bilens anlæg eller samlingen på hylden.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/cd1.jpg" alt="Katla CD">
+                        </div>
                         <h3>Katla CD</h3>
-                        <p class="price">450 Kr</p>
-                        <p class="product-desc">Album på CD</p>
-                        <div class="qty-row"><button class="qty-btn qty-minus" aria-label="Fjern">−</button><span class="qty">0</span><button class="qty-btn qty-plus" aria-label="Tilføj">+</button></div>
+                        <p class="price">100 Kr</p>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
+                    </article>
+
+                    <!-- 7. PORTABLE ASKEBÆGER -->
+                    <article class="product"
+                             data-id="ashtray"
+                             data-name="Portable Askebæger"
+                             data-price="30"
+                             data-cat="andet"
+                             data-images="billeder/ash1.jpg, billeder/ash2.jpg, billeder/ash3.jpg, billeder/ash4.jpg"
+                             data-desc="Kompakt lommeaskebæger med Katla motiv. Nemt at have med på festival og koncert så skodderne ikke ender på jorden.">
+                        <div class="billeder carousel-box">
+                            <img src="billeder/ash1.jpg" alt="Portable Askebæger">
+                        </div>
+                        <h3>Portable Askebæger</h3>
+                        <p class="price">30 Kr</p>
+                        <button class="btn add-to-cart">Læg i Kurv</button>
                     </article>
                 </div>
 
@@ -107,6 +175,9 @@
         </div>
 
             </div>
+        </div>
+        <div class="center">
+            <a class="btn" href="shop.html">Se hele shoppen</a>
         </div>
     </section>
 
