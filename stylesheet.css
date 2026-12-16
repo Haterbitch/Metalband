@@ -1,11 +1,8 @@
 /* =====================================================
    KATLA – stylesheet.css
-   Organiseret efter side og funktion
    ===================================================== */
 
-/* =====================================================
-   1. GENERELT & FARVER
-   ===================================================== */
+/* 1. VARIABLER (Farver, skrifttyper og faste mål på hele siden) */
 :root{
     --white:#F4F8F9;
     --black:#0A1215;
@@ -21,6 +18,7 @@
     --header-h:64px;
 }
 
+/* 2. BASE & NULSTILLING (Grundlæggende opsætning og baggrundspapir) */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
@@ -30,6 +28,7 @@ a{color:inherit;text-decoration:none}
 button,select{font:inherit;color:inherit;cursor:pointer}
 main{padding-top:var(--header-h)}
 
+/* Overskrifter og generelle hjælpeklasser */
 h1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.15}
 h1{font-size:clamp(2rem,5vw,3.4rem)}
 h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}
@@ -43,23 +42,36 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .no-top-pad{padding-top:0}
 .panel{background:var(--panel);padding:28px;position:relative;z-index:1}
 .hidden{display:none!important}
-.bg-sym,.glow{display:none}
 
-.btn{display:inline-block;background:var(--red);color:var(--white);border:0;padding:12px 22px;min-height:44px;font-family:var(--font-sub);font-size:1.1rem;font-weight:700;letter-spacing:.04em;box-shadow:3px 3px 0 var(--black);transition:background .2s}
+/* Røde knapper med fysisk "hoppe" respons ved klik */
+.btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--white);
+    border:0;
+    padding:12px 22px;
+    min-height:44px;
+    font-family:var(--font-sub);
+    font-size:1.1rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    box-shadow:3px 3px 0 var(--black);
+    transition:background .2s, transform .1s ease, box-shadow .1s ease;
+}
 .btn:hover{background:var(--red-light)}
+.btn:active{transform:translate(2px, 2px);box-shadow:1px 1px 0 var(--black)}
 :focus-visible{outline:2px solid var(--red-light);outline-offset:2px}
 
+/* "666" skillelinje mellem sektioner */
 .divider{display:flex;align-items:center;gap:16px;color:var(--red-light);font-family:var(--font-head);margin:32px auto;width:min(1200px,92%)}
 .divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--red-light),transparent)}
 
-/* Billedrammer til de øvrige sider (media mappen) */
+/* Billed- og videorammer til forside, bandet og live (media mappen) */
 .media{position:relative;overflow:hidden;background:var(--black)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 
-/* =====================================================
-   2. HEADER & FOOTER (Alle sider)
-   ===================================================== */
+/* 3. HEADER & FOOTER (Fast topmenu, bundbanner og sociale medier) */
 .site-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;background:rgba(10,18,21,.95);display:flex;align-items:center;justify-content:space-between;padding:0 4%}
 .logo{font-family:var(--font-head);color:var(--red-light);font-size:1.6rem;letter-spacing:.08em;display:flex;align-items:center}
 .logo img{height:44px;width:auto}
@@ -67,16 +79,23 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .nav a{font-family:var(--font-head);font-size:1.15rem;padding:8px 4px}
 .nav a:hover{color:var(--red-light)}
 .header-right{display:flex;align-items:center;gap:12px}
-.cart-btn{background:var(--red);border:0;padding:8px 14px;min-height:44px;font-family:var(--font-sub);font-weight:700;box-shadow:2px 2px 0 var(--black)}
+
+/* Kurv-knap i topmenuen med klik-respons */
+.cart-btn{background:var(--red);border:0;padding:8px 14px;min-height:44px;font-family:var(--font-sub);font-weight:700;box-shadow:2px 2px 0 var(--black);transition:background .2s, transform .1s ease}
+.cart-btn:hover{background:var(--red-light)}
+.cart-btn:active{transform:translate(2px, 2px)}
 .cart-btn .cart-count{background:var(--black);border-radius:12px;padding:1px 8px;margin-left:6px;font-family:var(--font-body)}
+
+/* Burgermenu ikon til mobil */
 .burger{display:none;background:none;border:0;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:6px}
 .burger span{width:26px;height:3px;background:var(--text)}
 
+/* Rødt bundbanner før footer */
 .banner{background:var(--red);text-align:center;padding:40px 10px;position:relative;overflow:hidden}
-.banner .media{position:absolute;inset:0;opacity:.45;background:none}
 .banner h2{position:relative;font-size:clamp(2.2rem,9vw,6rem);color:var(--black)}
 .banner .btn{position:relative;margin-top:12px;background:var(--black)}
 
+/* Footer og sociale ikoner */
 .site-footer{background:rgba(10,18,21,.95);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:14px 4%}
 .join{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-size:1.3rem;flex-wrap:wrap;justify-content:center}
 .join svg{width:36px;height:36px;fill:var(--red-light)}
@@ -95,16 +114,14 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .sigils img{height:56px;width:auto}
 
 
-/* =====================================================
-   3. FORSIDE (index.html)
-   ===================================================== */
+/* 4. FORSIDE (Video-hero, horisontal slider og slide-in animation) */
 .hero{min-height:80vh;display:flex;align-items:center;text-align:center;padding:0}
 .hero .media{position:absolute;inset:0;z-index:0}
 .hero-inner{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:60px 20px;text-shadow:0 2px 12px rgba(10,18,21,.9)}
 .hero-inner .tag{font-family:var(--font-head);font-size:.95rem}
 .hero-logo{width:min(460px,80%);height:auto;margin:14px auto}
 
-/* Horisontal Black Market slider på forsiden */
+/* Horisontal produkt-slider på forsiden */
 .slider-wrapper{position:relative;display:flex;align-items:center}
 .product-slider{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;width:100%;scrollbar-width:none}
 .product-slider::-webkit-scrollbar{display:none}
@@ -114,7 +131,7 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .slider-btn.prev{left:-22px}
 .slider-btn.next{right:-22px}
 
-/* Slide effekt på forsiden (kun desktop) */
+/* Glider sektionerne ind fra siderne når man scroller på computer */
 @media (min-width: 901px){
     section:has(.slideBox){overflow:visible}
     .slideBox{
@@ -126,9 +143,7 @@ section{position:relative;overflow:hidden;padding:64px 0}
 }
 
 
-/* =====================================================
-   4. BANDET (bandet.html)
-   ===================================================== */
+/* 5. BANDET (Medlemskort, videoer, Katlas 6 bud og Jantelov-stempel) */
 .band-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
 .bud-title,.about-title{font-size:1.7rem;margin-bottom:16px}
 .bud h3{color:var(--red-light);font-size:1.1rem;margin-top:14px}
@@ -149,9 +164,7 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .stamp{position:absolute;top:-30px;right:-14px;width:160px;height:auto;transform:rotate(25deg);z-index:2}
 
 
-/* =====================================================
-   5. LIVE (live.html + Forside koncerter)
-   ===================================================== */
+/* 6. LIVE (Koncertrækker og fold-ud årstalsfaner) */
 .live-list{list-style:none;display:grid;gap:14px;margin:24px 0}
 .live-row{display:grid;grid-template-columns:95px 1.6fr 1.1fr 160px;align-items:center;padding:16px 20px}
 .live-date{font-family:var(--font-head);font-weight:700;font-size:1.35rem;line-height:1.05;display:flex;flex-direction:column}
@@ -160,10 +173,12 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .live-venue{font-family:var(--font-head);font-size:.95rem;text-align:center;padding:0 16px}
 .live-row .btn{white-space:nowrap;text-align:center;width:100%}
 
+/* Koncert-rækker på forsiden */
 .dark-row{background:var(--black);color:var(--white);gap:16px}
 .dark-row .live-date{color:var(--red-light)}
 .dark-row .live-event small{opacity:.85}
 
+/* Koncert-rækker med røde lodrette streger på live.html */
 .light-row{background:var(--black);color:var(--white);gap:0}
 .light-row .live-date{color:var(--red-light);padding-right:16px;border-right:2px solid var(--red-light)}
 .light-row .live-event{padding:0 20px}
@@ -171,6 +186,7 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .light-row .live-venue{color:var(--white);border-left:2px solid var(--red-light);border-right:2px solid var(--red-light);height:100%;display:flex;align-items:center;justify-content:center}
 .light-row .btn{margin-left:20px;width:auto}
 
+/* Fold-ud faner for 2027 og 2028 */
 .year-accordion{margin-top:28px;position:relative;z-index:1}
 .year-toggle{width:100%;background:transparent;border:0;border-bottom:2px solid var(--red-light);padding:12px 4px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--red-light);text-align:left}
 .accordion-icon{font-size:1.4rem;transition:transform .3s ease}
@@ -182,10 +198,8 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .empty-year-box p{max-width:520px;margin:0 auto;opacity:.9}
 
 
-/* =====================================================
-   6. SHOP & KARRUSEL (shop.html)
-   ===================================================== */
-/* Egen billedklasse til shoppen */
+/* 7. SHOP, KARRUSEL & 360 VISNING (Produktkort, filtre og Tour T-shirt) */
+/* Billedrammer til shoppens produkter (billeder mappen) */
 .billeder{position:relative;overflow:hidden;background:var(--black)}
 .billeder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -195,33 +209,38 @@ section{position:relative;overflow:hidden;padding:64px 0}
 .shop-intro h1{margin-bottom:16px;text-align:center}
 .shop-intro p{margin-bottom:16px}
 
+/* Kategoriknapper (Alle, Tøj, Musik osv.) */
 .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:36px 0}
-.filters button{background:var(--panel);border:0;padding:10px 24px;min-height:44px;box-shadow:3px 3px 0 var(--black)}
+.filters button{background:var(--panel);border:0;padding:10px 24px;min-height:44px;box-shadow:3px 3px 0 var(--black);transition:background .2s, transform .1s ease}
+.filters button:active{transform:translate(2px, 2px)}
 .filters button.active{background:var(--red)}
 
+/* Produktgitter og kort */
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
-.product{background:var(--panel);padding:12px;display:flex;flex-direction:column;position:relative;z-index:1}
-.product .media,
-.product .billeder{aspect-ratio:3/4}
-.product h3{font-family:var(--font-sub);font-size:1.1rem;margin:10px 0 2px;font-weight:700}
-.price{color:var(--red-light);font-weight:700}
-.product-desc{font-size:.85rem;opacity:.75;margin-top:2px}
-.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.size-btn{background:transparent;border:1px solid var(--red-light);color:var(--text);min-width:38px;min-height:38px;font-size:.8rem}
-.size-btn.selected{background:var(--red)}
-.product .btn{margin-top:auto}
-
-.product-grid .product{
+.product{
+    background:var(--panel);
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    z-index:1;
     cursor:pointer;
     border:1px solid transparent;
     transition:border-color .2s, transform .2s;
 }
-.product-grid .product:hover{
-    border-color:var(--red-light);
-    transform:translateY(-3px);
-}
+.product:hover{border-color:var(--red-light);transform:translateY(-3px)}
+.product .billeder{aspect-ratio:3/4}
+.product h3{font-family:var(--font-sub);font-size:1.1rem;margin:10px 0 2px;font-weight:700}
+.price{color:var(--red-light);font-weight:700}
 
-/* Billedkarrusel pile & dots */
+/* Størrelsesknapper på tøj med klik-respons */
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.size-btn{background:transparent;border:1px solid var(--red-light);color:var(--text);min-width:38px;min-height:38px;font-size:.8rem;transition:background .15s, transform .1s ease}
+.size-btn:active{transform:scale(0.92)}
+.size-btn.selected{background:var(--red)}
+.product .btn{margin-top:auto}
+
+/* Pile og prikker inde i produktbillederne */
 .carousel-box{position:relative}
 .c-arrow{
     position:absolute;
@@ -254,38 +273,28 @@ section{position:relative;overflow:hidden;padding:64px 0}
     padding:5px 9px;
     border-radius:12px;
 }
-.c-dot{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    border:1px solid var(--white);
-    background:transparent;
-    padding:0;
-}
-.c-dot.active{
-    background:var(--red-light);
-    border-color:var(--red-light);
-}
+.c-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--white);background:transparent;padding:0}
+.c-dot.active{background:var(--red-light);border-color:var(--red-light)}
 
-/* Tour T-shirt boks */
+/* Limited Edition Tour T-shirt boks */
 .tour-section{padding:48px 0}
 .tour{background:var(--panel);border:1px solid var(--red);border-radius:36px;padding:36px;position:relative;z-index:1}
 .tour h2{text-align:center}
 .tour .sub{text-align:center;margin:8px 0 28px}
 .tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.tour-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.tour-imgs .billeder{aspect-ratio:3/4}
+.tour-text{margin-bottom:16px}
 .tour-form label{display:block;font-family:var(--font-head);margin:14px 0 6px}
-.tour-form select{width:100%;background:var(--white);color:var(--black);border:0;padding:10px;min-height:44px}
+.tour-form select{width:100%;background:var(--bar-grey);color:var(--black);border:0;padding:10px;min-height:44px}
 .tour-form .btn{margin-top:24px;width:100%;padding:18px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;padding:20px;border:1px solid var(--red);border-radius:20px;text-align:center;font-size:.85rem}
-.steps h4{color:var(--red-light);font-size:.9rem}
-.step-icon{height:44px;width:auto;margin:0 auto 8px}
+
+/* 360 graders roterende visning til Tour T-shirt */
+.spin-360{aspect-ratio:3/4;cursor:grab;user-select:none;touch-action:pan-y;border:1px solid rgba(203,53,52,.4)}
+.spin-360:active{cursor:grabbing}
+.spin-360 img{pointer-events:none}
+.spin-badge{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(10,18,21,.85);color:var(--white);border:1px solid var(--red-light);padding:5px 12px;border-radius:16px;font-size:.85rem;font-family:var(--font-sub);pointer-events:none}
 
 
-/* =====================================================
-   7. PRODUKT MODAL & INDKØBSKURV
-   ===================================================== */
+/* 8. PRODUKT MODAL & KOSMETISK KURV (Pop-up vindue og sidepanel) */
 .modal-backdrop{
     position:fixed;
     inset:0;
@@ -299,10 +308,7 @@ section{position:relative;overflow:hidden;padding:64px 0}
     pointer-events:none;
     transition:opacity .25s ease;
 }
-.modal-backdrop.open{
-    opacity:1;
-    pointer-events:auto;
-}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
 .modal-box{
     background:var(--panel);
     border:2px solid var(--red);
@@ -313,40 +319,16 @@ section{position:relative;overflow:hidden;padding:64px 0}
     padding:28px;
     box-shadow:0 12px 40px rgba(0,0,0,.9);
 }
-.modal-close{
-    position:absolute;
-    top:12px;
-    right:14px;
-    background:none;
-    border:0;
-    color:var(--white);
-    font-size:2rem;
-    line-height:1;
-    width:44px;
-    height:44px;
-    z-index:4;
-}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--white);font-size:2rem;line-height:1;width:44px;height:44px;z-index:4}
 .modal-close:hover{color:var(--red-light)}
-.modal-grid{
-    display:grid;
-    grid-template-columns:1fr 1.1fr;
-    gap:28px;
-    align-items:center;
-}
+.modal-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
 .modal-media{aspect-ratio:3/4}
-.modal-info{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-}
+.modal-info{display:flex;flex-direction:column;gap:14px}
 .modal-price{font-size:1.4rem}
 .modal-desc{line-height:1.6;opacity:.92}
-.modal-add-btn{
-    margin-top:8px;
-    width:100%;
-    text-align:center;
-}
+.modal-add-btn{margin-top:8px;width:100%;text-align:center}
 
+/* Slide-out kurv panel i højre side */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
 .cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:2px solid var(--red);transform:translateX(100%);transition:transform .3s;z-index:201;display:flex;flex-direction:column;padding:20px}
 body.cart-open .cart{transform:none}
@@ -355,24 +337,16 @@ body.cart-open .overlay{opacity:1;pointer-events:auto}
 .cart-head h2{font-size:1.5rem}
 .cart-close{background:none;border:0;font-size:2rem;width:44px;height:44px}
 .cart-items{flex:1;overflow-y:auto;list-style:none}
-.cart-item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid rgba(244,248,249,.15)}
-.cart-item small{opacity:.7}
-.qty-btn{width:38px;height:38px;background:var(--red);border:0;font-size:1.2rem}
 .cart-total{display:flex;justify-content:space-between;font-size:1.3rem;padding:16px 0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);padding:12px 20px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s}
-.toast.show{opacity:1}
 
 
-/* =====================================================
-   8. MOBIL & RESPONSIVT
-   ===================================================== */
+/* 9. RESPONSIVT DESIGN (Tilpasning til tablet og mobil) */
 @media (max-width:950px){
     .product-slider .product{flex:0 0 calc((100% - 24px) / 2)}
 }
 
 @media (max-width:900px){
     .band-grid,.about,.tour-grid,.shop-intro{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
     .live-row{grid-template-columns:80px 1fr;gap:12px}
     .light-row .live-event{padding:0 0 0 12px}
     .light-row .live-venue{grid-column:1/-1;border-left:0;border-right:0;border-top:1px solid var(--red-light);padding:8px 0 0;justify-content:flex-start}
@@ -403,7 +377,6 @@ body.cart-open .overlay{opacity:1;pointer-events:auto}
 
 @media (max-width:480px){
     body{font-size:15px}
-    .steps{grid-template-columns:1fr}
     .product-grid{grid-template-columns:1fr 1fr;gap:12px}
     .social svg{width:60px;height:60px}
     .social{gap:12px}

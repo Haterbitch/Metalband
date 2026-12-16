@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Katla – Shop</title>
+    <link rel="icon" type="image/png" href="media/logohvid.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
@@ -19,10 +20,11 @@
             <a href="shop.html">SHOP</a>
             <a href="live.html">LIVE</a>
         </nav>
-        <button class="cart-btn" aria-label="Åbn kurv">Kurv <span class="cart-count">0</span></button>
-        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+        <button class="cart-btn" type="button" aria-label="Åbn kurv">Kurv <span class="cart-count">0</span></button>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
 </header>
+
 <main>
 
     <!-- ========== INTRO ========== -->
@@ -30,7 +32,7 @@
         <div class="wrap shop-intro">
             <div class="panel">
                 <h1>Velkommen til vores helt eget BLACK MARKET</h1>
-                <p>Som band vil vi lave det fedeste merch til DIG, og vi prøver at ramme alle priskategorier, så alle kan få et stykke af KATLA med hjem. Vi står selv og pakker alle ordrer, så der kommer både sved og kærlighed med i kassen til DIG. Hver en krone går 100 procent direkte ind i det sorte hul, der er Katla, til guitarstrenge, ny musik, bajere og endnu mere fedt merch.</p><br>
+                <p>Som band vil vi lave det fedeste merch til DIG, og vi prøver at ramme alle priskategorier, så alle kan få et stykke af KATLA med hjem. Vi står selv og pakker alle ordrer, så der kommer både sved og kærlighed med i kassen til DIG. Hver en krone går 100 procent direkte ind i det sorte hul, der er Katla, til guitarstrenge, ny musik, bajere og endnu mere fedt merch.</p>
                 <p>Selvfølgelig er merchboden også åben til alle koncerter, hvis du hellere vil komme forbi og få en svedig krammer med dit køb.</p>
             </div>
             <div class="billeder"><img src="billeder/all.jpg" alt="Katla Merch"></div>
@@ -38,21 +40,20 @@
     </section>
 
     <!-- ========== PRODUKTER ========== -->
-    <section class="red-section no-top-pad">
+    <section class="no-top-pad">
         <div class="wrap">
             <div class="filters">
-                <button class="active" data-filter="alle">Alle</button>
-                <button data-filter="toej">Tøj</button>
-                <button data-filter="musik">Musik</button>
-                <button data-filter="vesten">Alt til vesten</button>
-                <button data-filter="andet">Andet</button>
+                <button class="active" type="button" data-filter="alle">Alle</button>
+                <button type="button" data-filter="toej">Tøj</button>
+                <button type="button" data-filter="musik">Musik</button>
+                <button type="button" data-filter="vesten">Alt til vesten</button>
+                <button type="button" data-filter="andet">Andet</button>
             </div>
 
             <div class="product-grid">
 
-                <!-- 1. T-SHIRT (UNISEX) -->
+                <!-- 1. T-SHIRT -->
                 <article class="product"
-                         data-id="tshirt"
                          data-name="Katla T-shirt"
                          data-price="150"
                          data-cat="toej"
@@ -63,13 +64,12 @@
                     </div>
                     <h3>Katla T-shirt</h3>
                     <p class="price">150 Kr</p>
-                    <div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <div class="sizes"><button class="size-btn" type="button">XS</button><button class="size-btn" type="button">S</button><button class="size-btn" type="button">M</button><button class="size-btn" type="button">L</button><button class="size-btn" type="button">XL</button><button class="size-btn" type="button">XXL</button><button class="size-btn" type="button">2XL</button></div>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
-                <!-- 2. LONGSLEEVE (UNISEX) -->
+                <!-- 2. LONGSLEEVE -->
                 <article class="product"
-                         data-id="longsleeve"
                          data-name="Katla Longsleeve"
                          data-price="250"
                          data-cat="toej"
@@ -80,13 +80,28 @@
                     </div>
                     <h3>Katla Longsleeve</h3>
                     <p class="price">250 Kr</p>
-                    <div class="sizes"><button class="size-btn">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">2XL</button></div>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <div class="sizes"><button class="size-btn" type="button">XS</button><button class="size-btn" type="button">S</button><button class="size-btn" type="button">M</button><button class="size-btn" type="button">L</button><button class="size-btn" type="button">XL</button><button class="size-btn" type="button">XXL</button><button class="size-btn" type="button">2XL</button></div>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
+                </article>
+
+                <!-- børne T-SHIRT -->
+                <article class="product"
+                         data-name="Katla T-shirt"
+                         data-price="100"
+                         data-cat="toej"
+                         data-images="billeder/#, billeder/#, billeder/#, billeder/#"
+                         data-desc="Sort børne t-shrit. Little misfits kan også få et stykke Katla med hjem.">
+                    <div class="billeder carousel-box">
+                        <img src="billeder/#" alt="Katla børne T-shirt">
+                    </div>
+                    <h3>Katla T-shirt</h3>
+                    <p class="price">100 Kr</p>
+                    <div class="sizes"><button class="size-btn" type="button">XS</button><button class="size-btn" type="button">S</button><button class="size-btn" type="button">M</button><button class="size-btn" type="button">L</button><button class="size-btn" type="button">XL</button><button class="size-btn" type="button">XXL</button><button class="size-btn" type="button">2XL</button></div>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 3. KASKET -->
                 <article class="product"
-                         data-id="kasket"
                          data-name="Katla Kasket"
                          data-price="180"
                          data-cat="toej"
@@ -97,12 +112,11 @@
                     </div>
                     <h3>Katla Kasket</h3>
                     <p class="price">180 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 4. TOTEBAG -->
                 <article class="product"
-                         data-id="totebag"
                          data-name="Katla Totebag"
                          data-price="90"
                          data-cat="toej"
@@ -113,12 +127,11 @@
                     </div>
                     <h3>Katla Totebag</h3>
                     <p class="price">90 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 5. LP / VINYL -->
                 <article class="product"
-                         data-id="lp"
                          data-name="Katla LP"
                          data-price="250"
                          data-cat="musik"
@@ -129,12 +142,11 @@
                     </div>
                     <h3>Katla LP</h3>
                     <p class="price">250 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 6. CD -->
                 <article class="product"
-                         data-id="cd"
                          data-name="Katla CD"
                          data-price="100"
                          data-cat="musik"
@@ -145,12 +157,11 @@
                     </div>
                     <h3>Katla CD</h3>
                     <p class="price">100 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 7. PORTABLE ASKEBÆGER -->
                 <article class="product"
-                         data-id="ashtray"
                          data-name="Portable Askebæger"
                          data-price="30"
                          data-cat="andet"
@@ -161,12 +172,11 @@
                     </div>
                     <h3>Portable Askebæger</h3>
                     <p class="price">30 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 8. METAL ASKEBÆGER MED SLUKKER -->
                 <article class="product"
-                         data-id="metal-ashtray"
                          data-name="Metal Askebæger m. Slukker"
                          data-price="70"
                          data-cat="andet"
@@ -177,12 +187,11 @@
                     </div>
                     <h3>Metal Askebæger m. Slukker</h3>
                     <p class="price">70 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 9. LIGHTER -->
                 <article class="product"
-                         data-id="lighter"
                          data-name="Katla Lighter"
                          data-price="30"
                          data-cat="andet"
@@ -193,12 +202,11 @@
                     </div>
                     <h3>Katla Lighter</h3>
                     <p class="price">30 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 10. LANYARD / NØGLESNOR -->
                 <article class="product"
-                         data-id="lanyard"
                          data-name="Katla Lanyard"
                          data-price="60"
                          data-cat="andet"
@@ -209,12 +217,11 @@
                     </div>
                     <h3>Katla Lanyard</h3>
                     <p class="price">60 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 11. STICKERS -->
                 <article class="product"
-                         data-id="stickers"
                          data-name="Katla Stickers (Sort & Hvid)"
                          data-price="30"
                          data-cat="andet"
@@ -225,28 +232,26 @@
                     </div>
                     <h3>Katla Stickers</h3>
                     <p class="price">30 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
                 <!-- 12. MIDLERTIDIG TATOVERING -->
                 <article class="product"
-                         data-id="tattoo"
                          data-name="Katla Fake Tattoo"
                          data-price="25"
                          data-cat="andet"
                          data-images="billeder/tattoo1.jpg, billeder/tattoo2.jpg"
-                         data-desc="Midlertidig Katla tatovering lige til at sætte på med vand. Vis din kærlighed til Satan og doom metal uden nåle.">
+                         data-desc="Midlertidig Katla tatovering lige til at sætte på med vand.  Ark med 12 Katla Tattoos. Vis din kærlighed til Satan og doom metal uden nåle.">
                     <div class="billeder carousel-box">
                         <img src="billeder/tattoo1.jpg" alt="Katla Fake Tattoo">
                     </div>
                     <h3>Katla Fake Tattoo</h3>
                     <p class="price">25 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
-                <!-- 13. gul pin -->
+                <!-- 13. PATCH -->
                 <article class="product"
-                         data-id="patch"
                          data-name="Katla Patch"
                          data-price="50"
                          data-cat="vesten"
@@ -257,39 +262,37 @@
                     </div>
                     <h3>Katla Patch</h3>
                     <p class="price">50 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
-                <!-- 14. hvid pin -->
+                <!-- 14. HVID PIN -->
                 <article class="product"
-                         data-id="pin"
-                         data-name="Katla pin"
+                         data-name="Katla Pin Hvid"
                          data-price="75"
                          data-cat="vesten"
                          data-images="billeder/hvidpin.jpg"
-                         data-desc="Katla Pin til Vesten. Lavet af metal, hvid kant.">
+                         data-desc="Katla Pin til vesten. Lavet af metal med hvid kant.">
                     <div class="billeder carousel-box">
                         <img src="billeder/hvidpin.jpg" alt="Katla Hvid Pin">
                     </div>
                     <h3>Katla Pin Hvid</h3>
                     <p class="price">75 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
-                <!-- 15. patch -->
+                <!-- 15. GUL PIN -->
                 <article class="product"
-                         data-id="pin"
-                         data-name="Katla Pin"
+                         data-name="Katla Pin Gul"
                          data-price="75"
                          data-cat="vesten"
                          data-images="billeder/gulpin.jpg"
-                         data-desc="Katla Pin til Vesten. Lavet af metal, gul kant.">
+                         data-desc="Katla Pin til vesten. Lavet af metal med gul kant.">
                     <div class="billeder carousel-box">
                         <img src="billeder/gulpin.jpg" alt="Katla Gul Pin">
                     </div>
-                    <h3>Katla Gul Pin</h3>
+                    <h3>Katla Pin Gul</h3>
                     <p class="price">75 Kr</p>
-                    <button class="btn add-to-cart">Læg i Kurv</button>
+                    <button class="btn add-to-cart" type="button">Læg i Kurv</button>
                 </article>
 
             </div>
@@ -298,65 +301,73 @@
 
     <!-- ========== LIMITED EDITION TOUR T-SHIRT ========== -->
     <section id="tour" class="tour-section">
-        <div class="wrap">
-            <div class="tour">
-                <h2>LIMITED EDITION TOUR T-SHIRT:<br>KUN PÅ BESTILLING</h2>
-                <p class="sub">Forudbestil din limited edition tour t-shirt nu og hent den ved koncerten.</p>
-                <div class="tour-grid">
-                    <div>
-                        <div class="tour-imgs">
-                            <div class="billeder"><img src="media/tour-shirt-1.jpg" alt="Tour T-shirt forside" onerror="this.remove()"></div>
-                            <div class="billeder"><img src="media/tour-shirt-2.jpg" alt="Tour T-shirt bagside" onerror="this.remove()"></div>
+        <div class="slideBox">
+            <div class="wrap">
+                <div class="tour">
+                    <h2>LIMITED EDITION TOUR T-SHIRT:<br>KUN PÅ BESTILLING</h2>
+                    <p class="sub"><strong>Forudbestil din limited edition tour t-shirt nu og hent den ved koncerten.</strong></p>
+                    <div class="tour-grid">
+
+                        <!-- Venstre kolonne: 360 graders billede -->
+                        <div class="billeder spin-360" id="tourSpin" data-folder="billeder/360tshirt" data-total="27">
+                            <img id="tourSpinImg" src="billeder/360tshirt/1.jpg" alt="Tour T-shirt 360 visning" draggable="false">
+                            <span class="spin-badge">&#8635; 360° Træk for at dreje</span>
                         </div>
-                        <p>Vi er et lille band uden et kæmpe lager i ryggen, og vi gider ikke brænde inde med kassevis af trøjer. Derfor prøver vi noget helt nyt:<br>Vi trykker kun præcis de tour t-shirts, der bliver bestilt her på siden.</p><br>
-                        <p>Bestil din trøje her, og så rækker vi den direkte over disken i merchboden før eller efter den koncert, DU skal til. Alt vores andet merch kan stadig købes som normalt til alle koncerter, men denne her får du kun fingrene i på bestilling.</p>
+
+                        <!-- Højre kolonne: Tekst + formular -->
+                        <div>
+                            <p class="tour-text">Vi er et lille band uden et kæmpe lager i ryggen, og vi gider ikke brænde inde med kassevis af trøjer.<br><br><strong>Derfor prøver vi noget helt nyt:<br>Vi trykker kun præcis de tour t-shirts, der bliver bestilt her på siden.</strong></p>
+                            <p class="tour-text">Bestil din trøje her, og så rækker vi den direkte over disken i merchboden før eller efter den koncert, DU skal til.<br>Alt vores andet merch kan stadig købes som normalt til alle koncerter, men denne her får du kun fingrene i på bestilling.</p>
+
+                            <form class="tour-form">
+                                <label for="ts-size">1: Vælg din størrelse</label>
+                                <select id="ts-size" class="tour-size">
+                                    <option value="">Vælg din størrelse…</option>
+                                    <option>S</option>
+                                    <option>M</option>
+                                    <option>L</option>
+                                    <option>XL</option>
+                                    <option>XXL</option>
+                                    <option>2XL</option>
+                                    <option>3XL</option>
+                                </select>
+                                <label for="ts-concert">2: Hvor skal den hentes?</label>
+                                <select id="ts-concert" class="tour-concert">
+                                    <option value="">Vælg koncert…</option>
+                                    <option>06. feb 2027 – Templet, Lyngby (DK)</option>
+                                    <option>20. feb 2027 – Gimle, Roskilde (DK)</option>
+                                    <option>13. mar 2027 – Tapperiet, Køge (DK)</option>
+                                    <option>27. mar 2027 – Vershuset, Næstved (DK)</option>
+                                    <option>10. apr 2027 – Posten, Odense (DK)</option>
+                                    <option>24. apr 2027 – Bygningen, Vejle (DK)</option>
+                                    <option>08. maj 2027 – Plan B, Malmö (SE)</option>
+                                    <option>22. maj 2027 – Pustervik, Göteborg (SE)</option>
+                                    <option>05. jun 2027 – Godset, Kolding (DK)</option>
+                                    <option>19. jun 2027 – Huset, Esbjerg (DK)</option>
+                                    <option>20. aug 2027 – Ribe Metal Fest, Ribe (DK)</option>
+                                    <option>04. sep 2027 – Fermaten, Herning (DK)</option>
+                                    <option>16. sep 2027 – Copenhagen Metal Fest, Amager Bio (DK)</option>
+                                    <option>18. sep 2027 – Studenterhuset, Aalborg (DK)</option>
+                                    <option>02. okt 2027 – Turbinen, Randers (DK)</option>
+                                    <option>16. okt 2027 – VoxHall, Aarhus (DK)</option>
+                                    <option>29. okt 2027 – Hus 7, Stockholm (SE)</option>
+                                    <option>30. okt 2027 – Odense Metal Fest, Posten (DK)</option>
+                                    <option>30. okt 2027 – John Dee, Oslo (NO)</option>
+                                    <option>06. nov 2027 – Hulen, Bergen (NO)</option>
+                                    <option>13. nov 2027 – Klaverfabrikken, Hillerød (DK)</option>
+                                    <option>20. nov 2027 – Richter, Gladsaxe (DK)</option>
+                                    <option>27. nov 2027 – Lille VEGA, København (DK)</option>
+                                </select>
+                                <button type="submit" class="btn">Bestil din T-Shirt HER – 250 kr</button>
+                            </form>
+                        </div>
+
                     </div>
-                    <form class="tour-form">
-                        <label for="ts-size">1: Vælg din størrelse</label>
-                        <select id="ts-size" class="tour-size"><option value="">Vælg din størrelse…</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>2XL</option><option>3XL</option></select>
-                        <label for="ts-concert">2: Hvor skal den hentes?</label>
-                        <select id="ts-concert" class="tour-concert">
-                            <option value="">Vælg koncert…</option>
-                            <option>06. feb 2027 – Templet, Lyngby (DK)</option>
-                            <option>20. feb 2027 – Gimle, Roskilde (DK)</option>
-                            <option>13. mar 2027 – Tapperiet, Køge (DK)</option>
-                            <option>27. mar 2027 – Vershuset, Næstved (DK)</option>
-                            <option>10. apr 2027 – Posten, Odense (DK)</option>
-                            <option>24. apr 2027 – Bygningen, Vejle (DK)</option>
-                            <option>08. maj 2027 – Plan B, Malmö (SE)</option>
-                            <option>22. maj 2027 – Pustervik, Göteborg (SE)</option>
-                            <option>05. jun 2027 – Godset, Kolding (DK)</option>
-                            <option>19. jun 2027 – Huset, Esbjerg (DK)</option>
-                            <option>20. aug 2027 – Ribe Metal Fest, Ribe (DK)</option>
-                            <option>04. sep 2027 – Fermaten, Herning (DK)</option>
-                            <option>16. sep 2027 – Copenhagen Metal Fest, Amager Bio (DK)</option>
-                            <option>18. sep 2027 – Studenterhuset, Aalborg (DK)</option>
-                            <option>02. okt 2027 – Turbinen, Randers (DK)</option>
-                            <option>16. okt 2027 – VoxHall, Aarhus (DK)</option>
-                            <option>29. okt 2027 – Hus 7, Stockholm (SE)</option>
-                            <option>30. okt 2027 – Odense Metal Fest, Posten (DK)</option>
-                            <option>30. okt 2027 – John Dee, Oslo (NO)</option>
-                            <option>06. nov 2027 – Hulen, Bergen (NO)</option>
-                            <option>13. nov 2027 – Klaverfabrikken, Hillerød (DK)</option>
-                            <option>20. nov 2027 – Richter, Gladsaxe (DK)</option>
-                            <option>27. nov 2027 – Lille VEGA, København (DK)</option>
-                        </select>
-                        <button type="submit" class="btn">Bestil din T-Shirt HER – 250 kr</button>
-                    </form>
-                </div>
-                <div class="steps">
-                    <div><img class="step-icon" src="media/pay.svg" alt="">
-                        <h4>1: Du bestiller og betaler nu</h4>Nemt og sikkert med MobilePay eller kort, så støtten går direkte i bandkassen.</div>
-                    <div><img class="step-icon" src="media/t%20shirt.svg" alt="">
-                        <h4>2: Vi trykker kun til jer</h4>Når fristen lukker, trykker vi præcis det bestilte antal, helt uden restlager.</div>
-                    <div><img class="step-icon" src="media/pakke.svg" alt="">
-                        <h4>3: Vi pakker i øveren</h4>Vi lægger selv din ordre klar med sved, kærlighed og dit navn på.</div>
-                    <div><img class="step-icon" src="media/speeker.svg" alt="">
-                        <h4>4: Du henter i merch</h4>Kig forbi merchboden til koncerten og få trøjen i hånden samt en svedig krammer.</div>
                 </div>
             </div>
         </div>
     </section>
+
 </main>
 
 <!-- ========== BANNER + FOOTER ========== -->
@@ -377,14 +388,16 @@
         </div>
     </div>
     <nav class="nav" aria-label="Footermenu">
-        <a href="bandet.html">BANDET</a><a href="shop.html">SHOP</a><a href="live.html">LIVE</a>
+        <a href="bandet.html">BANDET</a>
+        <a href="shop.html">SHOP</a>
+        <a href="live.html">LIVE</a>
     </nav>
 </footer>
 
 <!-- ========== PRODUKT MODAL ========== -->
 <div class="modal-backdrop" id="productModal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="modal-close" aria-label="Luk vindue">&times;</button>
+        <button class="modal-close" type="button" aria-label="Luk vindue">&times;</button>
         <div class="modal-grid">
             <div class="billeder modal-media carousel-box" id="modalCarousel">
                 <img id="modalImg" src="" alt="">
@@ -394,21 +407,21 @@
                 <p class="price modal-price" id="modalPrice"></p>
                 <p class="modal-desc" id="modalDesc"></p>
                 <div class="sizes modal-sizes" id="modalSizes"></div>
-                <button class="btn modal-add-btn">Læg i Kurv</button>
+                <button class="btn modal-add-btn" type="button">Læg i Kurv</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ========== SLIDE-OUT KURV ========== -->
+<!-- ========== KOSMETISK SLIDE-OUT KURV ========== -->
 <div class="overlay"></div>
 <aside class="cart" aria-label="Indkøbskurv">
-    <div class="cart-head"><h2>Kurv</h2><button class="cart-close" aria-label="Luk kurv">&times;</button></div>
-    <ul class="cart-items"></ul>
+    <div class="cart-head"><h2>Kurv</h2><button class="cart-close" type="button" aria-label="Luk kurv">&times;</button></div>
+    <ul class="cart-items"><li>Din kurv er tom.</li></ul>
     <div class="cart-total"><span>I alt</span><strong class="cart-total-value">0 kr</strong></div>
-    <button class="btn checkout">Gå til betaling</button>
+    <button class="btn checkout" type="button">Gå til betaling</button>
 </aside>
-<div class="toast" role="status"></div>
+
 <script src="js.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Katla – Bandet</title>
+    <link rel="icon" type="image/png" href="media/logohvid.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
@@ -12,47 +13,40 @@
 
 <!-- ========== TOPMENU ========== -->
 <header class="site-header">
-    <!-- LOGO: læg dit logo i media/logo.png og erstat teksten med <img src="media/logo.png" alt="Katla"> -->
     <a href="index.html" class="logo" aria-label="Katla – forside"><img src="media/r%C3%B8d800pxlogo.png" alt="Katla"></a>
     <div class="header-right">
         <nav class="nav" id="nav" aria-label="Hovedmenu">
             <a href="bandet.html">BANDET</a>
             <a href="shop.html">SHOP</a>
-            <a href="index.html#live">LIVE</a>
+            <a href="live.html">LIVE</a>
         </nav>
-        <button class="cart-btn" aria-label="Åbn kurv">Kurv <span class="cart-count">0</span></button>
-        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+        <button class="cart-btn" type="button" aria-label="Åbn kurv">Kurv <span class="cart-count">0</span></button>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
 </header>
+
 <main>
 
+    <!-- ========== BANDMEDLEMMER ========== -->
     <section>
-        <div class="glow left" data-speed="0.07"></div>
-        <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
-        <div class="bg-sym right" data-speed="0.1" aria-hidden="true">666</div>
         <div class="wrap">
             <h1 class="page-title">Bandet – The Unholy Trinity</h1>
-            <article class="member-row" data-speed="0.03">
-                <!-- VIDEO AF Rasmus Dichmann Bang: læg filen i media/rasmusvideo.mp4 (poster-billede: media/rasmusforside.webp) -->
+            <article class="member-row">
                 <div class="media"><video src="media/rasmusvideo.mp4" poster="media/rasmusforside.webp" autoplay muted loop playsinline></video></div>
                 <div class="txt"><h2>Rasmus Dichmann Bang</h2><h3>Vocal &amp; Trommer</h3><p>Bandets sataniske feminist og visuelle hjerne, der både styrer stikkerne, brølet og alt grafikken. Han trives bedst i spændingsfeltet mellem det dybt eksistentielle og det helt igennem folkelige, hvor der er plads til både filosofi, vegansk pizza og hundrede bajere. Når sangene bliver skrevet i øvelokalet, holder han skarpt øje med, at intet trækker i langdrag, og på scenen handler det om at skabe et trygt frirum med kram og kærlighed til alle misfits.</p></div>
             </article>
             <div class="divider">666</div>
         </div>
     </section>
-    <section style="padding-top:0">
-        <div class="glow right" data-speed="0.06"></div>
-        <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
-        <div class="bg-sym left" data-speed="0.1" aria-hidden="true">666</div>
+
+    <section class="no-top-pad">
         <div class="wrap">
-            <article class="member-row" data-speed="-0.03">
-                <!-- VIDEO AF Theis Roed Stenberg Thorgersen: læg filen i media/theisvideo.mp4 (poster-billede: media/theisforside.webp) -->
+            <article class="member-row">
                 <div class="media"><video src="media/theisvideo.mp4" poster="media/theisforside.webp" autoplay muted loop playsinline></video></div>
                 <div class="txt"><h2>Theis Roed Stenberg Thorgersen</h2><h3>Vocal &amp; Bas</h3><p>Det nyeste skud på stammen, der trådte ind i trioen efter Copenhell i 2022 og hurtigt blev en uundværlig del af bandets kreative frirum. Med tung bas og vokal er han med til at drive Katlas kompromisløse blanding af doom, punk og svedig doom'n'roll fremad. Uden regler og med fuld tillid til hinanden i øvelokalet er han med til at sikre, at musikken altid har nerve, tempo og nok energi til at rive taget af ethvert spillested.</p></div>
             </article>
             <div class="divider">666</div>
-            <article class="member-row" data-speed="0.03">
-                <!-- VIDEO AF Marc Lennart Christensen: læg filen i media/markvideo.mp4 (poster-billede: media/markforside.jpg) -->
+            <article class="member-row">
                 <div class="media"><video src="media/markvideo.mp4" poster="media/markforside.jpg" autoplay muted loop playsinline></video></div>
                 <div class="txt"><h2>Marc Lennart Christensen</h2><h3>Guitar</h3><p>Håndværkeren der oversætter rå arbejdsdisciplin direkte til blytunge riffs gennem ægte rørforstærkere. Uden påtagede rockstjernenykker eller tomme klichéer leverer han den beskidte, melodiske tyngde, der trækker lytteren helt ned i sølet. For Marc handler musikken om ærligt håndværk, stærkt sammenhold og om at gå all in sammen med resten af trioen, uanset om det er i øvelokalet eller for fuld udblæsning på scenen.</p></div>
             </article>
@@ -62,33 +56,34 @@
 
     <!-- ========== HVEM ER KATLA + 6 BUD ========== -->
     <section>
-        <div class="glow left" data-speed="0.07"></div>
-        <!-- BAGGRUNDS-SYMBOL (parallax-lag): ret/fjern efter smag -->
-        <div class="bg-sym right" data-speed="0.1" aria-hidden="true">666</div>
         <div class="wrap">
-            <div class="panel about" data-speed="0.03">
-                <!-- STEMPEL: skift til "Fuck Janteloven sort.svg" hvis den hvide ikke kan ses -->
+            <div class="panel about">
                 <img class="stamp" src="media/fuck%20jante%20loven%20hvid.svg" alt="Fuck Janteloven">
-                <div><h2 class="red-text" style="font-size:1.7rem;margin-bottom:16px">Hvem er Katla?</h2>
-                    <p>Katla er en trio, der spiller tung, melodisk doom'n'roll med indspark af sludge, black og punk gennem ægte rørforstærkere.</p><br>
-                    <p>Uden påtagede rockstjerneattituder går Rasmus, Marc og Theis benhårdt efter ærligt håndværk, stærkt sammenhold og svedig energi på scenen.</p><br>
+                <div class="about-text">
+                    <h2 class="red-text about-title">Hvem er Katla?</h2>
+                    <p>Katla er en trio, der spiller tung, melodisk doom'n'roll med indspark af sludge, black og punk gennem ægte rørforstærkere.</p>
+                    <p>Uden påtagede rockstjerneattituder går Rasmus, Marc og Theis benhårdt efter ærligt håndværk, stærkt sammenhold og svedig energi på scenen.</p>
                     <p>Som sataniske feminister og arbejdende håndværkere inviterer de alle misfits ind i fællesskabet til et frirum uden dogmer, fyldt med musik og kolde bajere.</p>
-                    <p class="red-text">Kærlighed og Satan.</p></div>
-                <div class="bud"><h2 class="red-text" style="font-size:1.7rem">Katlas 6 bud</h2><h3>1. Vær dig selv (og skru helt op)</h3><p>Stå ved hvem du er, uden at undskylde for det. Ærlighed og ægte energi gør både dig og fællesskabet stærkere.</p>
+                    <p class="red-text"><strong>Kærlighed og Satan.</strong></p>
+                </div>
+                <div class="bud">
+                    <h2 class="red-text bud-title">Katlas 6 bud</h2>
+                    <h3>1. Vær dig selv (og skru helt op)</h3><p>Stå ved hvem du er, uden at undskylde for det. Ærlighed og ægte energi gør både dig og fællesskabet stærkere.</p>
                     <h3>2. Lad fornuften styre (og stil spørgsmål ved alt)</h3><p>Stil spørgsmål ved autoriteter, dogmer og fastlåste systemer. Nysgerrighed og sund fornuft slår altid overtro og tomme regler.</p>
                     <h3>3. Frihed til alle</h3><p>Du bestemmer selv over din krop, dit sind og hvem du elsker, så længe du giver plads til, at alle andre har præcis den samme frihed.</p>
                     <h3>4. Alle fucker op indimellem</h3><p>Vi er kun mennesker. Når du træder ved siden af, så sig undskyld, ret op på det og giv andre den samme snor, som du selv har brug for.</p>
                     <h3>5. Mød folk med åbne arme og empati</h3><p>Hos os er der plads til alle slags misfits. Mød din sidemand med respekt og et kram, lige indtil vedkommende opfører sig som en idiot.</p>
-                    <h3>6. Nyd livet, naturen og de kolde bajere</h3><p>Pas på verden omkring os, men husk også at nyde alt det gode. Skru op for musikken, spis en god pizza og del en kold øl med vennerne, så længe det ikke skader andre.</p></div>
+                    <h3>6. Nyd livet, naturen og de kolde bajere</h3><p>Pas på verden omkring os, men husk også at nyde alt det gode. Skru op for musikken, spis en god pizza og del en kold øl med vennerne, så længe det ikke skader andre.</p>
+                </div>
             </div>
         </div>
     </section>
+
 </main>
 
 <!-- ========== BANNER + FOOTER ========== -->
-<section class="banner" style="padding:40px 10px">
+<section class="banner">
     <h2>KÆRLIGHED &amp; SATAN!</h2>
-    <!-- LINK: indsæt din egen URL i href -->
     <a class="btn" href="https://forladfolkekirken.dk/" target="_blank" rel="noopener">Udmeldelse af folkekirken her</a>
 </section>
 <footer class="site-footer">
@@ -102,20 +97,23 @@
             <a href="https://music.apple.com/dk/artist/katla/1458644955" target="_blank" rel="noopener" aria-label="Apple Music"><svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5"/><path class="fill-bg" d="M16 6v9.2a2.3 2.3 0 1 1-1.5-2.1V8.6l-5 1.1v7a2.3 2.3 0 1 1-1.5-2.1V8.4z"/></svg></a>
             <a href="https://www.youtube.com/watch?v=cZJBjTCo67Q" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5"/><path class="fill-bg" d="M10 8.8v6.4l5.5-3.2z"/></svg></a>
         </div>
+    </div>
     <nav class="nav" aria-label="Footermenu">
-        <a href="bandet.html">BANDET</a><a href="shop.html">SHOP</a><a href="index.html#live">LIVE</a>
+        <a href="bandet.html">BANDET</a>
+        <a href="shop.html">SHOP</a>
+        <a href="live.html">LIVE</a>
     </nav>
 </footer>
 
-<!-- ========== SLIDE-OUT KURV ========== -->
+<!-- ========== KOSMETISK SLIDE-OUT KURV ========== -->
 <div class="overlay"></div>
 <aside class="cart" aria-label="Indkøbskurv">
-    <div class="cart-head"><h2 style="font-size:1.5rem">Kurv</h2><button class="cart-close" aria-label="Luk kurv">&times;</button></div>
-    <ul class="cart-items"></ul>
+    <div class="cart-head"><h2>Kurv</h2><button class="cart-close" type="button" aria-label="Luk kurv">&times;</button></div>
+    <ul class="cart-items"><li>Din kurv er tom.</li></ul>
     <div class="cart-total"><span>I alt</span><strong class="cart-total-value">0 kr</strong></div>
-    <button class="btn checkout">Gå til betaling</button>
+    <button class="btn checkout" type="button">Gå til betaling</button>
 </aside>
-<div class="toast" role="status"></div>
+
 <script src="js.js"></script>
 </body>
 </html>
