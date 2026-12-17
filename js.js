@@ -137,6 +137,12 @@ function setupCarousel(box, imageList, startIndex = 0) {
 
     function goTo(newIndex) {
         index = (newIndex + imageList.length) % imageList.length;
+
+        const video = box.querySelector('video');
+        if (video) {
+            video.classList.toggle('hidden', index !== 0);
+        }
+
         img.src = encodeURI(imageList[index]);
         box.dataset.currentIndex = index;
         dots.forEach((d, i) => d.classList.toggle('active', i === index));
